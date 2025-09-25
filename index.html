@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ora P2P – Demo</title>
+  <link rel="stylesheet" href="mobile-layout.css" />
+</head>
+<nav class="tabbar">
+  <button data-tab="init" class="active">Init</button>
+  <button data-tab="invite">Invitation</button>
+  <button data-tab="handshake">Handshake</button>
+  <button data-tab="chat">Chat</button>
+</nav>
+<body>
+  <div class="container">
+    <header>
+      <h1>Ora P2P <span class="muted">• messagerie chiffrée, 100% serverless</span></h1>
+    </header>
+
+    <!-- Auth / Init -->
+    <section class="card">
+      <h2>1) Initialiser / Restaurer mes clés</h2>
+      <div class="row">
+        <div style="flex:2">
+          <label for="passwordInput">Mot de passe (sera utilisé pour dériver la clé locale)</label>
+          <input id="passwordInput" type="password" placeholder="••••••••" autocomplete="current-password" />
+        </div>
+        <div style="flex:1;display:flex;align-items:end;gap:8px">
+          <button id="btnInit" style="width:100%">Créer / Restaurer mes clés</button>
+        </div>
+      </div>
+      <div class="inline" style="margin-top:10px">
+        <small id="initStatus" class="ok"></small>
+      </div>
+
+      <div class="inline" style="margin-top:12px">
+        <span class="muted">Mon code-ami :</span>
+        <code id="friendCode" class="badge">—</code>
+        <button id="copyFriendCode" title="Copier le code-ami">Copier</button>
+      </div>
+    </section>
+
+    <!-- Invitation link + QR -->
+    <section class="card">
+      <h2>2) Inviter un contact</h2>
+      <p class="muted" style="margin-top:-4px">Génère un lien d’invitation contenant l’offer WebRTC, ta clé publique et ton code-ami.</p>
+
+      <div class="row" style="align-items:flex-end">
+        <div style="flex:2">
+          <label for="inviteLink">Lien d’invitation</label>
+          <input id="inviteLink" type="text" placeholder="Génère l’invitation pour obtenir le lien" readonly />
+          <div class="inline" style="margin-top:6px">
+            <a id="inviteHref" href="#" target="_blank" rel="noopener">—</a>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;gap:8px;justify-content:flex-end">
+          <button id="regenInvite">Régénérer l’invitation</button>
+          <button id="copyInviteLink">Copier le lien</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div style="flex:1">
+          <label>QR d’invitation (optionnel)</label>
+          <canvas id="qr" width="256" height="256"></canvas>
+          <small class="muted">Le QR s’affiche si la librairie <code>qrcode</code> est installée.</small>
+        </div>
+        <div style="flex:1">
+          <label>Code-ami de l’expéditeur (détecté à l’ouverture d’une invitation)</label>
+          <code id="senderFriendCode" class="badge">—</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- Handshake manuel (optionnel, pour debug) -->
+    <section class="card">
+      <h2>3) Handshake manuel (debug / fallback)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="offerOut">Offer (à envoyer au correspondant)</label>
+          <textarea id="offerOut" placeholder="Généré automatiquement par Régénérer l’invitation…"></textarea>
+        </div>
+        <div>
+          <label for="offerIn">Offer reçue (collez ici)</label>
+          <textarea id="offerIn" placeholder="Collez l’offer du correspondant"></textarea>
+          <div class="inline" style="margin-top:8px">
+            <button id="handleOfferBtn">Générer l’answer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:12px">
+        <div>
+          <label for="answerOut">Answer (à renvoyer à l’expéditeur)</label>
+          <textarea id="answerOut" placeholder="Généré par le bouton Générer l’answer"></textarea>
+        </div>
+        <div>
+          <label for="answerIn">Answer reçue (collez ici)</label>
+          <textarea id="answerIn" placeholder="Collez l’answer du correspondant"></textarea>
+          <div class="inline" style="margin-top:8px">
+            <button id="applyAnswerBtn">Appliquer l’answer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section class="card">
+      <h2>4) Discussion</h2>
+      <ul id="chat"></ul>
+      <form id="sendForm" class="inline" style="margin-top:10px">
+        <input id="msgInput" type="text" placeholder="Votre message…" autocomplete="off" />
+        <button type="submit">Envoyer</button>
+      </form>
+    </section>
+
+    <footer>
+      <small>Ora P2P — WebRTC + PGP • 100% serverless • NAT via STUN public</small>
+    </footer>
+  </div>
+
+  <!-- Script principal -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
+
+<link rel="stylesheet" href="main.css" />
